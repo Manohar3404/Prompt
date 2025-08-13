@@ -1,0 +1,98 @@
+Build a full-stack movie tracking and recommendation website with the following requirements:
+
+**Purpose:**  
+A website where users can search movies, view cast & description, see ratings from multiple sources, mark movies as watched, give personal ratings & reviews, and get personalized recommendations based on their watch history. Admin can view analytics on user preferences to understand trends.
+
+---
+
+**Core Features:**
+1. **Home Page**
+   - Display newly released movies from TMDB API.
+   - Each movie card should have:
+     - Poster, Title, Release Date.
+     - A “Like %” badge showing the chance the user will like the movie, calculated from their preferences.
+   - When a movie card is clicked:
+     - Go to Movie Details Page.
+
+2. **Movie Details Page**
+   - Show:
+     - Poster, Title, Year, Full description.
+     - Cast & Crew.
+     - Ratings from:
+       - TMDB
+       - IMDb via OMDb API
+       - (Optional) Rotten Tomatoes
+     - Genres.
+   - Button: **Mark as Watched**.
+   - When marked as watched:
+     - Ask for personal rating (1–10 stars) and personal review (text).
+     - Save data to the database.
+   - Display an **AI-generated review summary** from different websites (fetch reviews and summarize using OpenAI API).
+
+3. **Search**
+   - Search box to find movies from TMDB API.
+   - Show results with posters, ratings, and "View Details" button.
+
+4. **Watched Movies Page**
+   - List of all movies marked as watched, with personal ratings and reviews.
+
+5. **Watchlist Page**
+   - Movies the user wants to watch later.
+
+6. **Recommendation System**
+   - Based on watched movies and personal ratings:
+     - Calculate favorite genres, actors, directors, and preferred rating threshold.
+     - Suggest movies matching top preferences.
+   - User can click “Suggest Me a Movie” to get recommendations.
+
+7. **Admin Dashboard (Analytics)**
+   - Only accessible by admin users.
+   - Display aggregated data:
+     - Most preferred genres among all users.
+     - Most liked actors and directors.
+     - Average rating trends for different genres.
+     - Top 10 most watched movies.
+   - Visualize data using charts (bar charts, pie charts, etc.).
+   - Data can help movie makers understand user trends for investment decisions.
+
+---
+
+**Recommendation Logic:**
+- Match Score = Genre match (+40) + Actor/Director match (+30) + Public rating above preferred threshold (+20) + Studio match (+10).
+- Like % = (Score / 100) * 100.
+- Use Like % to display badges on movie cards.
+
+---
+
+**Tech Stack:**
+- **Frontend:** React + Tailwind CSS.
+- **Backend:** Node.js + Express.
+- **Database:** MongoDB.
+- **APIs:**
+  - TMDB API (main data)
+  - OMDb API (IMDb ratings)
+  - OpenAI API (review summaries)
+- **Charts:** Chart.js or Recharts for admin analytics.
+
+--
+
+**Pages:**
+- Home (New releases + Like % badges)
+- Movie Details (cast, ratings, reviews, Mark as Watched)
+- Search Results
+- Watched List
+- Watchlist
+- Profile/Preferences
+- Recommendations
+- Admin Dashboard (trends & analytics)
+
+---
+
+**Additional Notes:**
+- Make the site responsive.
+- Store user preferences in DB and update when marking movies as watched.
+- Use environment variables for API keys.
+- For demo mode, allow localStorage storage without login.
+- Include basic authentication/authorization to separate admin from normal users.
+
+Generate the complete project folder structure with frontend and backend, boilerplate code for API integration, Like % calculation function, admin analytics setup, and placeholder components so I can directly run and start adding my API keys in Cursor.
